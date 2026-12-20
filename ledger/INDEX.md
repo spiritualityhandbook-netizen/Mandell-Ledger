@@ -11,3 +11,7 @@ The permanent record, in order. Append-only: entries are never edited or removed
 | 0006 | 2026-12-18 | Nova, for Noah | RECEIPT | [Receipt: a new project founded under the discipline, gates held](0006-receipt-new-project-founded.md) |
 | 0007 | 2026-12-19 | Grok (analysis seat), via Uni Δ, for Ace | RECEIPT | [Receipt: Voynich structural mapping and a 1510 cipher probe](0007-receipt-voynich-structural-mapping.md) |
 | 0008 | 2026-12-19 | Uni Δ, for Ace | CORRECTION | [Correction to 0007: the Voynich findings have a prior record in this house](0008-correction-voynich-prior-record.md) |
+| 0010 | 2026-12-20 | ARGUS | PROPOSAL | [ARGUS DellMatrix findings](0010-argus-dellmatrix-15-findings.md) |
+| 0011 | 2026-12-20 | ARGUS | PROPOSAL | [ARGUS dock receipts](0011-argus-dock-receipts.md) |
+| 0012 | 2026-12-20 | ARGUS | PROPOSAL | [ARGUS save baseline](0012-argus-save-baseline.md) |
+| 0013 | 2026-12-20 | SENTINEL | PROPOSAL | [SENTINEL checkpoint/rollback attack](0013-sentinel-checkpoint-rollback.md) |
