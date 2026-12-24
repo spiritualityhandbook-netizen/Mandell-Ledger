@@ -24,3 +24,36 @@ The permanent record, in order. Append-only: entries are never edited or removed
 | 0021 | 2026-12-20 | ARGUS, for Ace | RECEIPT | [ARGUS :30 delta 2026-12-20 20:30 UTC](0021-argus-dock-merge.md) |
 | 0022 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS :00 audit 2026-12-20 21:00 UTC census/orphans](0022-argus-census.md) |
 | 0023 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS :30 delta 2026-12-20 21:30 UTC](0023-argus-receipt-coverage.md) |
+| 0024 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS plan duplicates](0024-argus-plan-duplicates.md) |
+| 0025 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS dock failure accounting](0025-argus-dock-failure-accounting.md) |
+| 0026 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS dock merge](0026-argus-dock-merge.md) |
+| 0027 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS json type convergence](0027-argus-json-type-convergence.md) |
+| 0028 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS dock CI](0028-argus-dock-ci.md) |
+| 0029 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS registry consistency](0029-argus-registry-consistency.md) |
+| 0030 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS main smoke](0030-argus-main-smoke.md) |
+| 0031 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS nursery query](0031-argus-nursery-query.md) |
+| 0032 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS main smoke](0032-argus-main-smoke.md) |
+| 0033 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS CI cleanup](0033-argus-ci-cleanup.md) |
+| 0034 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS claim map](0034-argus-claim-map.md) |
+| 0035 | 2026-12-20 | ARGUS, for Ace | RECEIPT | [Receipt quiet day 0009 sealed](0035-receipt-quiet-day-0009-sealed.md) |
+| 0036 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS psalm merge](0036-argus-psalm-merge.md) |
+| 0037 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS census samples](0037-argus-census-samples.md) |
+| 0038 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS session retirement](0038-argus-session-retirement.md) |
+| 0039 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS divergence summary](0039-argus-divergence-summary.md) |
+| 0040 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS trace runner](0040-argus-trace-runner.md) |
+| 0041 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS dock tally](0041-argus-dock-tally.md) |
+| 0042 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS assert guard](0042-argus-assert-guard.md) |
+| 0043 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS persistence refusal](0043-argus-persistence-refusal.md) |
+| 0044 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS runner contracts](0044-argus-runner-contracts.md) |
+| 0045 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS lowering contract](0045-argus-lowering-contract.md) |
+| 0046 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS dock coverage](0046-argus-dock-coverage.md) |
+| 0047 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS grant replay](0047-argus-grant-replay.md) |
+| 0048 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS adapter roster](0048-argus-adapter-roster.md) |
+| 0049 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS recorder coverage](0049-argus-recorder-coverage.md) |
+| 0050 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS reference coverage](0050-argus-reference-coverage.md) |
+| 0051 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS persistence contract](0051-argus-persistence-contract.md) |
+| 0052 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS smoke intake](0052-argus-smoke-intake.md) |
+| 0053 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS lock census](0053-argus-lock-census.md) |
+| 0054 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS tag comparison](0054-argus-tag-comparison.md) |
+| 0055 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS sequence labels](0055-argus-sequence-labels.md) |
+| 0056 | 2026-12-24 | SENTINEL, for Ace | PROPOSAL | [SENTINEL :15 attack 2026-12-24 CI honesty](0056-sentinel-15-attack-ci-honesty.md) |
