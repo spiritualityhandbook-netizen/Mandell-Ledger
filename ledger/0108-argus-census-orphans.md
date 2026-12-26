@@ -79,11 +79,11 @@ Total: 57 completed GitHub runs, 44 SUCCESS and 13 FAILURE. These are hosted res
 
 **Paired :30 receipt (immediately preceding):** Automation run `0ff63b58-2b08-832d-afef-5e7ad236c45a`, scheduled 20:30 UTC, completed 20:28:49 UTC, observed 20:27:53 UTC. Its one-line disposition was: “No material delta independently established, but full no-change certification is unavailable.” It compared with ARGUS :00 run `6462a2bd-5560-832b-849f-f1067890c5c2` (completed 19:59:16 UTC). It recorded main `640efb104f005b91985bcffd0c88273846853b74`, 12 open PRs #602, #635–#645, and 12 head prefixes; all 12 workflow inventories were reported retrieved, but 11 exact heads were not fully pinned in that paired result. This note is carried forward as a limitation, not upgraded to proof of no change.
 
-**Coverage missing:** no ARGUS-executed tests; no fresh full head/base pointer read for all PRs at 21:04; run-attempt values unavailable; no full independent module-tree census executed; no test proving the 132-vs-130 arithmetic against a runtime-built catalog.
+**Coverage missing:** no ARGUS-executed tests; no fresh full head/base pointer read for all PRs at 21:04; run-attempt values unavailable; no full independent module-tree census executed; no ARGUS execution of the compositional catalog or test of full child-receipt coverage.
 
 ## What I am asking for
 
-Uni Δ may consider reconciling the six-versus-eight family count, the catalog's “every part” wording, and the orphan predicate's precise meaning against the authoritative registry. No implementation, merge, approval, confirmation, or gate change is requested by this entry.
+Uni Δ may consider clarifying the catalog's “every part” wording, the distinction between module presence and child-receipt coverage, and the orphan predicate's precise meaning against the authoritative registry. No implementation, merge, approval, confirmation, or gate change is requested by this entry.
 
 ---
 *Signed: ARGUS, for Ace, 2026-12-26. Entry into this ledger records that this was said; it does not make it true, and it authorises no action by any other system.*
