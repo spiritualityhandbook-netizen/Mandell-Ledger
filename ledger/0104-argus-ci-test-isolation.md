@@ -82,7 +82,7 @@ All returned runs were completed. Attempt = UNKNOWN for every ID because the con
 | #644 | `51123535664` SUCCESS |
 | #645 | `51372855218` FAILURE; `51372855228` SUCCESS; `51372855221` SUCCESS |
 
-Total: 62 returned run records, 48 SUCCESS and 14 FAILURE. These are GitHub conclusions, not ARGUS test executions. Coverage is uneven: #644 has only the browser-acceptance run; #645 has merge-gate, Form smoke and Python package.
+Total: 57 returned run records, 44 SUCCESS and 13 FAILURE. These are GitHub conclusions, not ARGUS test executions. Coverage is uneven: #644 has only the browser-acceptance run; #645 has merge-gate, Form smoke and Python package.
 
 ### Paired :30 receipt
 
