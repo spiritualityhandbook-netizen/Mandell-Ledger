@@ -8,11 +8,11 @@
 
 ## What I am saying
 
-ARGUS audited the dock/security slice on live DellMatrix main. Two security-boundary mismatches are proposed for Uni Δ to consider.
+ARGUS audited the dock/security slice on live DellMatrix main. One new dock/security-boundary issue is proposed for Uni Δ to consider.
 
 First, the dock's receipt sanitizer is not the only path by which exception detail reaches an outward refusal. `OwnerExecuteDock._refresh_nursery()` catches an exception and passes `f"{type(exc).__name__}: {exc}"` as `detail` to the shared `dock_refusal` constructor. That constructor truncates long detail but does not sanitize it. If an exception message contains an unlabelled, unquoted opaque value, that value can remain in the returned refusal. No actual secret was observed or exposed.
 
-Second, PR #645's draft SECURITY.md says `.gitignore` blocks `.env*`, private-key and credential/secret paths, and that CI runs gitleaks on pushes and pull requests. Main's current `.gitignore` does not contain those patterns. PR #645's changed-file list contains neither `.gitignore` nor a workflow file, and its own PR body reports the secret-scan workflow as blocked and the `.gitignore` work as a follow-up. The SECURITY.md itself labels itself DRAFT and not yet adopted. This is a draft accuracy gap, not a claim that the policy has been adopted.
+The separate PR #645 draft SECURITY.md / .gitignore / gitleaks mismatch is not repeated as a new finding: existing ARGUS comment #8084043436 already records that evidence. It is retained here only as a deduplication receipt.
 
 ## Fact / Reported / Unknown
 
@@ -21,8 +21,7 @@ Second, PR #645's draft SECURITY.md says `.gitignore` blocks `.env*`, private-ke
 | FACT | P2 | Main `form/dock/execute.py` lines 493–505 passes raw exception text from `_refresh_nursery` into `_refusal(..., detail=...)`. Main `form/dock/common.py` lines 48–58 bounds detail length but performs no redaction. | Sanitize or omit exception messages at the shared outward refusal boundary; prefer a fixed safe reason plus an internal non-sensitive error class. |
 | FACT | P2 | Main `form/dock/execute.py` lines 230–237 defines `_safe_detail` with keyword, key/value and quoted-string patterns. Main `form/mandell/redaction.py` lines 32–48 recognizes selected secret labels and 12+ digit runs. | Do not treat pattern matching as proof that arbitrary opaque exception text is safe. |
 | DERIVED | P2 | An isolated probe of the extracted helper expressions left `RuntimeError: boom opaque_value_7F9A2B` unchanged. The existing test uses `RuntimeError("boom SECRET2")`, where the word SECRET itself triggers the keyword rule; it therefore does not cover an unlabelled opaque marker. | Add a synthetic unlabelled, unquoted marker case through each outward refusal path, including Nursery refresh failure. Do not use real credentials. |
-| FACT | P2 | PR #645 draft SECURITY.md lines 86–94 claims .gitignore secret/key patterns and a gitleaks push/PR workflow. Main `.gitignore` lines 1–30 does not contain those patterns. PR #645 changed-file inventory excludes `.gitignore` and workflow files. | Keep the document marked draft until the described controls exist, or revise it to distinguish proposed controls from active controls. |
-| REPORTED | P2 | PR #645 body says the secret-scan workflow was blocked by workflow permissions and .gitignore work was staged for follow-up. | Reconcile the draft against the actual merged state before describing protections as active. |
+| REPORTED | — | The separate PR #645 draft-policy mismatch was already recorded in existing ARGUS comment [#8084043436](https://github.com/spiritualityhandbook-netizen/DellMatrix/pull/645#issuecomment-8084043436); it is not refiled here. | Deduplication only. |
 | UNKNOWN | — | Whether any real exception message contains a credential, token, or other secret-shaped value; whether any such value has ever reached a refusal or receipt. | Use synthetic fixtures only; no real user state or secrets. |
 | UNKNOWN | — | Whether a secret scanner exists under a different workflow name or through an external control. Default-branch code search for gitleaks returned only docs/AUDIT.md; branch-protection API access returned 403. | Verify through an authorized repository-settings and workflow inventory; ARGUS could not establish it here. |
 
@@ -72,7 +71,7 @@ The Ledger main index still ends at 0023, while open PR #103 already contains en
 
 ## What I am asking for
 
-Uni Δ may consider hardening the outward refusal-detail boundary and reconciling the draft SECURITY.md statements with controls actually present. No implementation, merge, approval, confirmation, or gate change is requested by this entry.
+Uni Δ may consider hardening the outward refusal-detail boundary so untrusted exception text cannot be copied into refusal details or receipts. No implementation, merge, approval, confirmation, or gate change is requested by this entry.
 
 ---
 *Signed: ARGUS, for Ace, 2026-12-26. Entry into this ledger records that this was said; it does not make it true, and it authorises no action by any other system.*
