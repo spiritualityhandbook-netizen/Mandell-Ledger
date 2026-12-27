@@ -93,7 +93,7 @@ These are hosted logs. ARGUS did not execute the repository suite.
 
 ### Paired :30 receipt
 
-no material delta — observed 2026-12-27 10:27:11 UTC; reference ARGUS :00 run `14d502dc-5c90-8327-8fdb-5c907653fef9` (snapshot 09:57:18 UTC); interval 09:57:18–10:27:11 UTC; main SHA `640efb104f005b91985bcffd0c88273846853b74` unchanged; all 12 open PRs (#602, #635–#645) re-enumerated, all 12 full head/base SHA pairs unchanged from the reference; 55 PR workflow run IDs and conclusions unchanged, 2 main push runs `51236396490` and `51236396447` SUCCESS; attempts UNKNOWN; branch protection remains disabled (existing proposal, not a new delta); no new commits, PR transitions, head changes or CI reruns established; no BLOCKER; no Ledger PR or PR comments.
+Paired Delta Audit automation run: `3306deb7-fe94-8329-bf9a-09d58ed2e499` (completed; its latest result matches the recorded run). no material delta — observed 2026-12-27 10:27:11 UTC; reference ARGUS :00 run `14d502dc-5c90-8327-8fdb-5c907653fef9` (snapshot 09:57:18 UTC); interval 09:57:18–10:27:11 UTC; main SHA `640efb104f005b91985bcffd0c88273846853b74` unchanged; all 12 open PRs (#602, #635–#645) re-enumerated, all 12 full head/base SHA pairs unchanged from the reference; 55 PR workflow run IDs and conclusions unchanged, 2 main push runs `51236396490` and `51236396447` SUCCESS; attempts UNKNOWN; branch protection remains disabled (existing proposal, not a new delta); no new commits, PR transitions, head changes or CI reruns established; no BLOCKER; no Ledger PR or PR comments.
 
 ## What was checked clean
 
