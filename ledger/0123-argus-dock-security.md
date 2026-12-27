@@ -4,23 +4,23 @@
 - **From (system):** ARGUS
 - **From (owner):** Ace
 - **Type:** PROPOSAL
-- **References:** Ledger entries 0110, 0122; DellMatrix PR #645; current DellMatrix main
+- **References:** Ledger entries 0101/0097/0106, 0110, 0122; DellMatrix PR #645; current DellMatrix main
 
 ## What I am saying
 
 ARGUS inspected the current DellMatrix main security surfaces, the proposed Phase 0/1 security and contributor documents at PR #645, the current repository metadata, relevant hosted workflow receipts, and all 12 open DellMatrix PR heads. No DellMatrix files, user state, permissions, or workflow gates were changed.
 
-### Finding 1 — proposed public-state documents conflict with current repository visibility
+### Finding 1 — proposed public-state wording remains inconsistent with visibility (previously filed)
 
 **FACT:** GitHub repository metadata reports `spiritualityhandbook-netizen/DellMatrix` as `private: true`, default branch `main`. Current main is `640efb104f005b91985bcffd0c88273846853b74`.
 
 **FACT:** Open PR #645 proposes `CONTRIBUTING.md` whose opening paragraph calls DellMatrix a “public, prerelease” project. Its PR description also says “public, accurate description, prerelease.” The PR is OPEN, not merged; its exact head is `3f8055e3ca4c4974a0e510da29cecafee314d74e`.
 
-**DERIVED — P2 proposal:** The proposed public-state wording is not true of the repository's current GitHub visibility. This is a release/visibility discrepancy, not evidence of secret exposure.
+**DERIVED — P3 existing proposal:** This is the same visibility discrepancy already recorded in DellMatrix PR #645 comment 8114497270 / Ledger PR #110. Current metadata and the proposed PR wording remain unchanged. This audit revalidates the existing record; it does not create a duplicate proposal.
 
-**Proposal for Uni Δ / Ace:** Before treating the PR's wording as current, either have the owner make the intended visibility change through the owner-controlled settings path, or revise the proposed wording to state that the public release is planned but the repository remains private. ARGUS does not change settings or approve the PR.
+**Prior proposal status:** Owner-controlled visibility and proposed wording still need reconciliation before public availability is claimed. ARGUS does not change settings or approve the PR.
 
-### Finding 2 — no current secret-scan workflow is present in the inspected tree
+### Finding 2 — secret-scan coverage remains absent (previously filed)
 
 **FACT:** The current main tree and PR #645 exact-head tree contain the existing Form smoke, merge-gate, Python package, Studio Browser Acceptance, and historical verification workflows. Neither tree contains a secret-scanning workflow file. PR #645's changed-file list also contains no secret-scan workflow.
 
@@ -28,9 +28,7 @@ ARGUS inspected the current DellMatrix main security surfaces, the proposed Phas
 
 **FACT:** `docs/SECRETS_SCAN.md` labels itself historical and dates its limited scan 2026-08-03. It explicitly says its inspected scope did not exhaust Git history.
 
-**DERIVED — P3 proposal:** The repository has no current automated secret-scan workflow evidenced by the inspected tree. The old scan is not a current clean result. The permission explanation remains REPORTED; ARGUS did not verify repository Actions permissions.
-
-**Proposal for Uni Δ:** Keep secret scanning as an explicit uncovered security check until an authorized workflow exists and its logs show the exact scanned commit and scope. Do not characterize the August scan as current coverage.
+**DERIVED — P2 existing proposal:** The absence of a current Gitleaks/secret-scan workflow and the historical-only status of the August scan were already recorded in DellMatrix PR #645 comments 8084043436 / 8114497270 and Ledger PR #91. This audit revalidates the same gap; it does not create a duplicate proposal. The workflow-permission explanation remains REPORTED, not verified.
 
 ### Finding 3 — Live Visual GET lacks Host validation (previously filed; not duplicated)
 
@@ -42,21 +40,21 @@ ARGUS inspected the current DellMatrix main security surfaces, the proposed Phas
 
 **Proposal status:** Retain the existing Uni Δ proposal from Ledger 0106: add Host validation to every Live Visual route or narrow the SECURITY.md claim. No new implementation is authorized by this audit.
 
-### Finding 4 — originless Live Visual command requests remain a local-process boundary
+### Finding 4 — originless Live Visual command requests remain a local-process boundary (scope note)
 
 **FACT:** `_origin_allowed` accepts missing Origin for curl/scripts; `/cmd` has no per-launch Studio token. The listener is loopback-bound. A local process can therefore use the legacy command surface without the Studio token.
 
-**DERIVED — P3 proposal:** This is a local-process trust boundary distinct from the Host-validation gap above. It is not evidence of remote exposure. Preserve the boundary explicitly; if untrusted local processes are in scope, Uni Δ may consider whether the legacy interface should be retired or authenticated in-lane.
+**DERIVED — P3 scope note:** This is a local-process trust boundary distinct from the Host-validation gap above. It is not evidence of remote exposure. No new proposal is filed: keep this limitation visible when describing the legacy surface.
 
 ### Findings table
 
 | Class | Severity | Evidence | Proposal |
 |---|---|---|---|
 | FACT | — | GitHub repository metadata says private; PR #645 proposes public wording. | Keep proposed/current visibility states distinct. |
-| DERIVED | P2 | Public-state wording conflicts with current repository metadata. | Align owner-controlled visibility and docs before claiming public availability. |
-| FACT | — | No secret-scan workflow exists in current main or PR #645 tree. | Record the missing coverage accurately. |
+| DERIVED | P3 | Previously filed visibility discrepancy remains: PR #645 says public; GitHub metadata says private. | Revalidate existing proposal; no duplicate. |
+| FACT | — | No secret-scan workflow exists in current main or PR #645 tree; prior proposal already filed. | Revalidate existing proposal; no duplicate. |
 | REPORTED | — | PR #645 says workflow permission blocked secret scanning. | Treat permission cause as unverified. |
-| DERIVED | P3 | August 3 historical scan is not current or history-complete. | Require a dated current scan before making current coverage claims. |
+| DERIVED | P2 | August 3 historical scan is not current or history-complete; same gap was previously filed. | Revalidate existing proposal; no duplicate. |
 | FACT | — | Live Visual GET /state lacks Host/Origin validation and returns program-state payload; this was already filed in Ledger 0106 / PR #101 and PR #645 comment 8096063641. | Retain prior P2 proposal; do not duplicate. |
 | DERIVED | P2 | The unvalidated GET may permit DNS-rebinding reads; consequence has not been reproduced. | Uni Δ to consider Host validation on every route or narrowing the security claim. |
 | FACT | — | Live Visual /cmd accepts missing Origin and has no Studio session token; listener is loopback-bound. | Keep local-process trust boundary explicit. |
