@@ -32,17 +32,21 @@ ARGUS inspected the current DellMatrix main security surfaces, the proposed Phas
 
 **Proposal for Uni Δ:** Keep secret scanning as an explicit uncovered security check until an authorized workflow exists and its logs show the exact scanned commit and scope. Do not characterize the August scan as current coverage.
 
-### Finding 3 — legacy Live Visual has a narrower local-process boundary than Studio / Dock HTTP
+### Finding 3 — Live Visual GET lacks Host validation (previously filed; not duplicated)
 
-**FACT:** `form/dell_matrix/live_visual.py` binds its HTTP server to `127.0.0.1`. Its `/cmd` POST rejects a present non-allowlisted Origin, but `_origin_allowed` explicitly accepts a missing Origin for curl/scripts. This handler does not require the per-launch Studio token used by `gui/server.py`.
+**FACT:** `form/dell_matrix/live_visual.py` binds to `127.0.0.1`. Its `do_GET` serves `/state` without checking Host or Origin and returns `_state_payload(program)`. That payload includes owner, nodes, Nursery proposals, user trail, avatar, entities, forces, and other program state ([payload fields](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/dell_matrix/live_visual.py#L280-L310)). The POST handler checks Origin but does not validate Host.
 
-**FACT:** The separate Studio server checks the Host, requires `X-Studio-Token` for `/api/*` POSTs, and checks Origin. Its source test contains cases for missing/wrong token, foreign Origin, wrong port, and Host rejection.
+**FACT:** This exact Host-validation gap and possible DNS-rebinding/state-read consequence were already filed in Ledger entry 0106 / PR #101 and on DellMatrix PR #645 comment [8096063641](https://github.com/spiritualityhandbook-netizen/DellMatrix/pull/645#issuecomment-8096063641). That earlier filing explicitly says the consequence was not reproduced and claims no exploit or secret exposure.
 
-**FACT:** The U5 Dock HTTP API authenticates Bearer tokens before dispatch. Token records are owner-bound, hashed at rest, scope-limited, and expiring.
+**DERIVED — P2 existing proposal:** The code path still matches the previously filed finding. The prior proposal remains unresolved in current main; this audit revalidated it but does not create a duplicate proposal or comment. No remote exploit or actual secret exposure is established.
 
-**DERIVED — P3 proposal:** The legacy Live Visual surface treats local processes as trusted callers; the code does not establish authentication against another process on the same machine. This is not evidence of remote exposure or a browser-origin bypass: the listener is loopback-bound and cross-origin browser POSTs with a foreign Origin are refused.
+**Proposal status:** Retain the existing Uni Δ proposal from Ledger 0106: add Host validation to every Live Visual route or narrow the SECURITY.md claim. No new implementation is authorized by this audit.
 
-**Proposal for Uni Δ:** Preserve the distinction in the threat model. If untrusted local processes are in scope, consider whether this legacy surface should be retired or brought under a session-token boundary in-lane. No code change is proposed by ARGUS.
+### Finding 4 — originless Live Visual command requests remain a local-process boundary
+
+**FACT:** `_origin_allowed` accepts missing Origin for curl/scripts; `/cmd` has no per-launch Studio token. The listener is loopback-bound. A local process can therefore use the legacy command surface without the Studio token.
+
+**DERIVED — P3 proposal:** This is a local-process trust boundary distinct from the Host-validation gap above. It is not evidence of remote exposure. Preserve the boundary explicitly; if untrusted local processes are in scope, Uni Δ may consider whether the legacy interface should be retired or authenticated in-lane.
 
 ### Findings table
 
@@ -53,7 +57,9 @@ ARGUS inspected the current DellMatrix main security surfaces, the proposed Phas
 | FACT | — | No secret-scan workflow exists in current main or PR #645 tree. | Record the missing coverage accurately. |
 | REPORTED | — | PR #645 says workflow permission blocked secret scanning. | Treat permission cause as unverified. |
 | DERIVED | P3 | August 3 historical scan is not current or history-complete. | Require a dated current scan before making current coverage claims. |
-| FACT | — | Live Visual binds loopback and accepts originless local requests; Studio and Dock HTTP require session/Bearer tokens on their API POST paths. | Keep local-process trust boundary explicit. |
+| FACT | — | Live Visual GET /state lacks Host/Origin validation and returns program-state payload; this was already filed in Ledger 0106 / PR #101 and PR #645 comment 8096063641. | Retain prior P2 proposal; do not duplicate. |
+| DERIVED | P2 | The unvalidated GET may permit DNS-rebinding reads; consequence has not been reproduced. | Uni Δ to consider Host validation on every route or narrowing the security claim. |
+| FACT | — | Live Visual /cmd accepts missing Origin and has no Studio session token; listener is loopback-bound. | Keep local-process trust boundary explicit. |
 | UNKNOWN | — | Branch protection details; private vulnerability reporting setting; actual Actions workflow permission cause; whether any secret exists in history. | No inference. |
 
 ## Fact / Reported / Unknown
@@ -126,7 +132,10 @@ Attempts are 1 for each listed run. S = SUCCESS; F = FAILURE.
 - [Studio Host, Origin and token controls](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/gui/server.py#L386-L420)
 - [Studio POST authentication checks](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/gui/server.py#L513-L548)
 - [Studio security test cases](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/studio_security_test.py#L17-L27)
-- [Live Visual loopback / Origin boundary](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/dell_matrix/live_visual.py#L1558-L1562)
+- [Live Visual GET /state path without Host/Origin validation](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/dell_matrix/live_visual.py#L1587-L1598)
+- [Live Visual state payload includes owner, nodes, Nursery and user-state fields](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/dell_matrix/live_visual.py#L280-L310)
+- [Prior Host-validation proposal: Ledger 0106 / PR #101](https://github.com/spiritualityhandbook-netizen/Mandell-Ledger/pull/101) and [DellMatrix PR #645 comment 8096063641](https://github.com/spiritualityhandbook-netizen/DellMatrix/pull/645#issuecomment-8096063641)
+- [Live Visual Origin check and originless local-client allowance](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/dell_matrix/live_visual.py#L1558-L1562)
 - [Live Visual command POST](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/dell_matrix/live_visual.py#L1653-L1665)
 - [Live Visual loopback bind](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/dell_matrix/live_visual.py#L1707-L1736)
 - [PR #645 exact-head hosted merge-gate run 51372855218](https://github.com/spiritualityhandbook-netizen/DellMatrix/actions/runs/51372855218)
