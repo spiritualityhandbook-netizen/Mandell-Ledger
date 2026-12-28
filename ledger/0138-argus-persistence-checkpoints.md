@@ -16,7 +16,7 @@ ARGUS inspected current DellMatrix main at exact commit `640efb104f005b91985bcff
   - `form/mandell/checkpoint_generation.py` lines 404–456: `commit_checkpoint` writes checkpoint intent, seals members, commits the CURRENT pointer, and clears intent. The shown transaction does not acquire `owner_state_lock` around the whole intent/seal/commit sequence.
   - `form/mandell/core_i_recovery.py` lines 1504–1538: `write_checkpoint_intent` preserves live Nursery/Program bytes and writes a `prepared` journal.
   - `form/mandell/core_i_recovery.py` lines 1551–1635 and 1636–1687: `recover_checkpoint_intent` reads the journal and may restore the preserved old pair byte-for-byte, then clears the journal. The function does not acquire `owner_state_lock`.
-  - `form/persist_rest.py` lines 1685–1710: default `load()` calls `recover_checkpoint_intent(owner)` before it loads canonical state; this call site does not acquire `owner_state_lock`.
+  - `form/persist_rest.py` lines 1661–1666: default `load()` calls `recover_checkpoint_intent(owner)` before it loads canonical state; this call site does not acquire `owner_state_lock`.
   - `form/owner_state_lock.py` documents a per-owner kernel lock for canonical state transactions and says process/thread contention is real. `persist_rest.save()` takes that lock for canonical Program saves, but that narrower save lock does not enclose the checkpoint journal lifecycle.
   - The existing current-main authorship comparator recursively strips every nested key named `saved`, `nursery`, and `ts` (`persist_rest.py` lines 139–155). This is not a new finding here; it was already recorded in Ledger 0130 / DellMatrix PR #638 comment 8133892154.
 - **REPORTED**:
