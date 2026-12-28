@@ -31,7 +31,7 @@ No production data loss, secret exposure, or authority breach established. No BL
 
 - `form/hcn/compositional_ledger.py`: [presence probe, component classification, catalog construction](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/hcn/compositional_ledger.py#L24-L59)
 - `form/hcn/compositional_ledger_test.py`: [absent_named_orphan assertion and whole receipt checks](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/hcn/compositional_ledger_test.py#L25-L29)
-- `form/hcn/contracts.py`: [component family presence contract](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/hcn/contracts.py#L)
+- `form/hcn/contracts.py`: [component family presence contract](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/hcn/contracts.py)
 - `form/dock/__init__.py`: [lazy package exports](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/dock/__init__.py)
 - [Python importlib.find_spec documentation](https://docs.python.org/3/library/importlib.html#importlib.util.find_spec)
 - `form/census.py`: [module standing and disagreement checks](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/640efb104f005b91985bcffd0c88273846853b74/form/census.py#L90-L190)
