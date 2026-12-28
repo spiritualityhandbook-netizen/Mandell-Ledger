@@ -67,7 +67,7 @@ All attempt numbers: UNKNOWN (not present in the returned workflow-run records).
 - #644: `51123535664/S`.
 - #645: no workflow runs returned for the queried head.
 
-Totals: 49 returned records; 38 SUCCESS, 8 FAILURE, 3 in progress. No local suite execution.
+Totals: 49 returned records; 36 SUCCESS, 11 FAILURE, 2 in progress. No local suite execution.
 
 ## Receipts
 
