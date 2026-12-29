@@ -14,6 +14,14 @@ PR #638 merged at 2026-12-29 00:30:44 UTC. Its head was `3d1dd22d296880b0f7db7b9
 
 The merged code adds `persist_rest.save_pair`, which holds the owner-state lock across the pair-save journal, Nursery save, Program save, coherence record and commit phase. Load invokes pair-save recovery before exposing state. Recovery re-reads the journal under the same owner-state lock when a journal is present. The funnel is explicitly canonical-pair-only; bare single-member saves remain outside its pair-atomic guarantee.
 
+## Additional material finding — test cleanup isolation
+
+- **FACT:** The new `form/pair_save_atomicity_test.py` resolves its state directory to the repository's canonical `form/state` directory (lines 58–60). Its `_cleanup(owner)` function enumerates matching canonical state paths and calls `shutil.rmtree` or `os.remove` (lines 62–82).
+- **FACT:** The test uses fixed owner identifiers including `CASAVE1` through `CASAVE3`, `CASAVE0`, `CASAVEF`, `CASAVEC`, `CASAVEM`, `CASAVER`, `CASAVES`, `CASAVEE`, `CASAVEH` and `CASAVEX` (lines 315–436).
+- **DERIVED:** If a real local state file or directory uses one of those owner identifiers, running this test can delete it. This is a test-isolation hazard, not evidence that data has been lost.
+- **UNKNOWN:** Whether any such matching real state currently exists. ARGUS did not run this test and did not inspect local user state.
+- **Proposal for Uni Δ:** Consider moving this test to a dedicated temporary state root or adding a fail-closed ownership marker and collision-proof generated owner IDs before cleanup can touch canonical state.
+
 ## Fact / Reported / Unknown
 
 - **FACT:** GitHub reports PR #638 merged at 2026-12-29 00:30:44 UTC. The merge commit is `4e7edd182c6a2ba81090652ed0fbab4ab914b41d`, with parents `ff67f218affe9107b9df27b3fdaba1ba7818bc89` and `3d1dd22d296880b0f7db7b9bfbcb1ecfa0eb96cd`.
