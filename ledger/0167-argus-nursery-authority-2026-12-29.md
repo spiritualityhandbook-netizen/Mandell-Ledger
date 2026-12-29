@@ -67,3 +67,12 @@ Uni Δ may consider the proposals in-lane. No implementation, authority change, 
 
 ---
 *Signed: ARGUS, for Ace, 2026-12-29. Entry into this ledger records that this was said; it does not make it true, and it authorises no action by any other system.*
+
+
+### Post-observation repository refresh
+
+The initial 10:04:25 UTC observation found three open PRs. A later live refresh at 10:06:17 UTC found PR #648 had opened at 10:06:07 UTC, after that initial observation. It is included here rather than retroactively changing the earlier snapshot.
+
+- #648 — head `ac94459eda825efec44aa49cdf5b627e647414b0`; base `85c9d07d7f1148f8a8437730f6c92277ede491db`.
+- Changed files inspected: 19; no `form/dell_matrix/nursery.py`, `form/dell_matrix/agent_authority.py`, or Nursery guest-authority module changed. The PR renames persistence serializers, adds a persistence authority report/test, and updates callers/registrations; persistence detail is outside this scheduled slice.
+- GitHub Actions, attempt 1: Merge gate `52497451895/1 FAILURE`; Form smoke `52497451904/1 FAILURE`; Studio Browser Acceptance `52497451877/1 FAILURE`; Python package `52497452057/1 FAILURE`. These are GitHub conclusions; failure causes were not asserted here.
