@@ -1,0 +1,199 @@
+{
+  "id": "2c4c31124b73445d9897e7e7d0cf3f5d",
+  "plan": [
+    {
+      "index": 0,
+      "id": 0,
+      "name": "Nova",
+      "target": "",
+      "after": null,
+      "actor": "Jarvis",
+      "permission": "read only"
+    },
+    {
+      "index": 1,
+      "id": 1,
+      "name": "Initiate",
+      "target": "Check_Jarvis",
+      "after": 0,
+      "actor": "Jarvis",
+      "permission": "read only"
+    },
+    {
+      "index": 2,
+      "id": 92,
+      "name": "Guard",
+      "target": "Local_Read_Only",
+      "after": 1,
+      "actor": "Jarvis",
+      "permission": "read only"
+    },
+    {
+      "index": 3,
+      "id": 35,
+      "name": "Discover",
+      "target": "Runtime",
+      "after": 2,
+      "actor": "Jarvis",
+      "permission": "read only"
+    },
+    {
+      "index": 4,
+      "id": 12,
+      "name": "Test",
+      "target": "Health_Inventory_Model",
+      "after": 3,
+      "actor": "Jarvis",
+      "permission": "read only"
+    },
+    {
+      "index": 5,
+      "id": 9,
+      "name": "Show",
+      "target": "Results",
+      "after": 4,
+      "actor": "Jarvis",
+      "permission": "read only"
+    },
+    {
+      "index": 6,
+      "id": 89,
+      "name": "Diff",
+      "target": "",
+      "after": 5,
+      "actor": "Jarvis",
+      "permission": "read only"
+    },
+    {
+      "index": 7,
+      "id": 10,
+      "name": "Keep",
+      "target": "Local_Report",
+      "after": 6,
+      "actor": "Jarvis",
+      "permission": "local receipt"
+    }
+  ],
+  "dialect": "guide-v1",
+  "status": "halted",
+  "generation": 0,
+  "events": [
+    {
+      "index": 0,
+      "id": 0,
+      "name": "Nova",
+      "target": "",
+      "after": null,
+      "actor": "Jarvis",
+      "permission": "read only",
+      "at": "2026-12-13T20:45:54.554648+00:00",
+      "detail": "Fresh run"
+    },
+    {
+      "index": 1,
+      "id": 1,
+      "name": "Initiate",
+      "target": "Check_Jarvis",
+      "after": 0,
+      "actor": "Jarvis",
+      "permission": "read only",
+      "at": "2026-12-13T20:45:54.598404+00:00",
+      "detail": "Check runtime"
+    },
+    {
+      "index": 2,
+      "id": 92,
+      "name": "Guard",
+      "target": "Local_Read_Only",
+      "after": 1,
+      "actor": "Jarvis",
+      "permission": "read only",
+      "at": "2026-12-13T20:45:54.626922+00:00",
+      "detail": "Fixed local probes only"
+    },
+    {
+      "index": 3,
+      "id": 35,
+      "name": "Discover",
+      "target": "Runtime",
+      "after": 2,
+      "actor": "Jarvis",
+      "permission": "read only",
+      "at": "2026-12-13T20:46:01.417798+00:00",
+      "detail": "Agent inventory, engine, Ollama"
+    },
+    {
+      "index": 4,
+      "id": 12,
+      "name": "Test",
+      "target": "Health_Inventory_Model",
+      "after": 3,
+      "actor": "Jarvis",
+      "permission": "read only",
+      "at": "2026-12-13T20:46:01.433473+00:00",
+      "detail": "halted"
+    },
+    {
+      "index": 5,
+      "id": 9,
+      "name": "Show",
+      "target": "Results",
+      "after": 4,
+      "actor": "Jarvis",
+      "permission": "read only",
+      "at": "2026-12-13T20:46:01.450467+00:00",
+      "detail": "Report available"
+    },
+    {
+      "index": 6,
+      "id": 89,
+      "name": "Diff",
+      "target": "",
+      "after": 5,
+      "actor": "Jarvis",
+      "permission": "read only",
+      "at": "2026-12-13T20:46:01.469053+00:00",
+      "detail": "Compared four checks"
+    },
+    {
+      "index": 7,
+      "id": 10,
+      "name": "Keep",
+      "target": "Local_Report",
+      "after": 6,
+      "actor": "Jarvis",
+      "permission": "local receipt",
+      "at": "2026-12-13T20:46:01.480858+00:00",
+      "detail": "Stored locally"
+    }
+  ],
+  "created": "2026-12-13T20:45:54.523073+00:00",
+  "evidence": {
+    "agent": "OrchestratorAgent",
+    "model": "nova-local-uncensored:latest",
+    "count": 18,
+    "inventory": true,
+    "health": false,
+    "listed": true,
+    "weights_present": false
+  },
+  "diff": {
+    "verified": [
+      "inventory",
+      "listed"
+    ],
+    "failed": [
+      "health",
+      "weights_present"
+    ],
+    "unknown": [
+      "model reply",
+      "tool execution",
+      "phone access"
+    ],
+    "changed": [
+      "local run record only"
+    ]
+  },
+  "verdict": "halted"
+}
