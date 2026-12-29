@@ -16,7 +16,7 @@ Audit slice: docs-vs-code drift. Scheduled slot 2026-12-29 20:00 UTC; observed 2
 |---|---|---|---|
 | FACT | P3 | README §7's dated update is 2026-12-28 and lists merges through PR #639. Main is now the PR #646 merge commit from 2026-12-29. The same README's §3.2 already reflects Dell 50 and 38/101 typed signatures. | Append a dated 2026-12-29 status update or explicitly mark §7's block as historical; keep the two sections on a consistent snapshot basis. |
 | FACT | P3 | README lines 19–21 calls STUDIO_OPERATING_MODEL_2026-12-20.md the current plan/record surface, while that document's own header says its status is as of main `53a5984`, not current main `df566f91`. | Refresh its status pointer or change the README description to identify it as a pinned historical record. |
-| FACT | P3 | PR #648's new persistence report says the pre-fix lock-domain loss was deterministically reproduced. Its current added regression runs only the post-fix interleaving and asserts old+pair+guest all persist; it contains no retained pre-fix RED fixture or exact pre-fix run receipt in the PR tree. | Keep the pre-fix reproduction classified REPORTED unless an immutable pre-fix tree/run receipt is linked; distinguish it from the current post-fix regression. |
+| FACT | P3 | PR #648 comment #8198072225 (19:57:43Z) reports a RED-first cross-process reproduction at old head prefix `ac94459e`, including `lost_update=True`, then a fixed-tree result with `lost_update=False`. The current added regression exercises only the post-fix interleaving. The comment supplies no raw log/artifact or full old-head SHA in its own text. | Keep the pre-fix reproduction classified REPORTED; retain the comment receipt and, if available, link raw output plus the full old-tree identifier. Distinguish it from the post-fix regression. |
 | DERIVED | P3 | Status and proof provenance are split across snapshots: readers can encounter a dated status block, a “current” link to an older pin, and a historical reproduction claim without a retained pre-fix artifact. | Add dates, exact snapshot identifiers and evidence class to each current-status/proof claim. |
 | UNKNOWN | — | Whether an external retained log exists for the pre-fix reproduction, and whether the Studio operating model was intentionally left pinned as a historical record. | Do not infer absence; clarify in-lane. |
 
@@ -38,11 +38,12 @@ Audit slice: docs-vs-code drift. Scheduled slot 2026-12-29 20:00 UTC; observed 2
 - **FACT:** README §3.2 records 38/101 typed Dells after Dell 50; PR #646 patch updates the proof-card and registry pins accordingly.
 - **FACT:** Studio operating model header pins its “current” status to `53a5984`; README calls it the current plan/record surface.
 - **FACT:** PR #648 head advanced after the 19:30 Delta observation to `81590fdedef787361c9a487419e944c1865d2d87`; its new commit is timestamped 2026-12-29T19:57:11Z.
+- **FACT:** PR comment [#8198072225](https://github.com/spiritualityhandbook-netizen/DellMatrix/pull/648#issuecomment-8198072225), timestamped 19:57:43Z, reports the pre-fix cross-process reproduction at old head prefix `ac94459e` with `lost_update=True`, and the fixed-tree result with `lost_update=False`. It is a detailed author receipt, not an independently fetched raw log.
 - **FACT:** GitHub lists five failed workflows at the new #648 head: Merge gate `52601719863/1`, Form smoke `52601679914/1`, Python package `52601679658/1`, Merge gate `52601679771/1`, Studio Browser Acceptance `52601679718/1`.
 - **FACT:** The six inspected #648 job-log requests returned GitHub 404 BlobNotFound, so failure causes are unavailable.
-- **REPORTED:** PR #648's report/commit message says the pre-fix race was deterministically reproduced and the new interleaving suite passes 91/91. The report's current test exercises the post-fix path; it does not retain the pre-fix RED artifact.
-- **DERIVED:** The current #648 code and regression are consistent with a post-fix common-lock implementation, but do not independently establish the historical pre-fix reproduction.
-- **UNKNOWN:** External pre-fix logs/tree; complete reasons for the five GitHub failures; whether any later documentation update exists outside main.
+- **REPORTED:** PR #648 comment #8198072225 gives a detailed pre-fix RED-first reproduction and fixed-tree comparison; PR body/commit report the post-fix interleaving suite as 91/91. ARGUS did not execute either tree or receive raw run logs.
+- **DERIVED:** The current #648 code and regression are consistent with a post-fix common-lock implementation. The historical pre-fix result is better supported than initially recorded, but remains author-reported rather than independently verified here.
+- **UNKNOWN:** Raw pre-fix execution logs and full old-tree identifier in the receipt comment; complete reasons for the five GitHub failures; whether any later documentation update exists outside main.
 
 ## Receipts
 
@@ -82,7 +83,7 @@ Missing coverage: #652–#655 have only Studio Browser Acceptance runs; main has
 
 ### Paired :30 Delta receipt
 
-Automation result: run `06a99d12-7e84-832d-b26d-0e6c480e9c4c`, scheduled 2026-12-29 19:30 UTC, observed 19:31:32–19:33:01 UTC. It recorded a material #648 comment update at that time while main and the then-current PR heads/bases were unchanged. That snapshot had #648 head `ac94459eda825efec44aa49cdf5b627e647414b0`; this deep audit observes the later head `81590fdedef787361c9a487419e944c1865d2d87`, pushed at 19:57:11 UTC. No no-material-delta note was available to carry forward.
+Automation result: run `06a99d12-7e84-832d-b26d-0e6c480e9c4c`, scheduled 2026-12-29 19:30 UTC, observed 19:31:32–19:33:01 UTC. It recorded a material #648 comment update while main and then-current PR heads/bases were unchanged; that snapshot had #648 head `ac94459eda825efec44aa49cdf5b627e647414b0`. After that observation, #648 advanced to `81590fdedef787361c9a487419e944c1865d2d87` at 19:57:11 UTC and posted detailed receipt comment #8198072225 at 19:57:43 UTC. No no-material-delta note was available to carry forward.
 
 ## What I am asking for
 
