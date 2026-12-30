@@ -24,7 +24,7 @@ Evidence:
 - [Capability tiers and never list, main manifest lines 43–74](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/df566f9110df8dfe05404f22e0aadeed29c20879/form/dock/manifest.py#L43-L74)
 - [Never tools and authority-shaped fields, lines 125–149](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/df566f9110df8dfe05404f22e0aadeed29c20879/form/dock/manifest.py#L125-L149)
 - [Guest session owner-bound load and origin-filtered list, lines 229–282](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/df566f9110df8dfe05404f22e0aadeed29c20879/form/dock/session.py#L229-L282)
-- [Nursery owner enforcement contract, lines 2471–2500](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/df566f9110df8dfe05404f22e0aadeed29c20879/form/dell_matrix/nursery.py#L2471-L2500)
+- [Nursery owner enforcement contract, lines 2471–2500](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/df566f9110df8dfe05404f22e0aadeed29c20879/form/dell_matrix/nursery.py#L2718-L2824 (actual staged-owner mismatch refusal and no-partial-apply boundary))
 - [Host-bound agent endpoint and grant-mediated confirmation, lines 82–125](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/df566f9110df8dfe05404f22e0aadeed29c20879/form/dell_matrix/agent_authority.py#L82-L125)
 
 **Scope limit:** This is source inspection of the cited paths, not an end-to-end adversarial runtime test. It does not prove every transport or host integration is safe.
