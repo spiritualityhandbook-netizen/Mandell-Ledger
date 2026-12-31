@@ -59,7 +59,7 @@ Open PRs and exact heads / bases:
 - #651 head `6060b250a8e8ece2a570ec31bb8079add4ad202a`; base `df566f9110df8dfe05404f22e0aadeed29c20879`
 - #652 head `d82f6fc2230e172b334f4b89fc866196c789a76c`; base `6060b250a8e8ece2a570ec31bb8079add4ad202a`
 - #653 head `f1459b9edf445653c171630e7da72f8b68d1bebc`; base `d82f6fc2230e172b334f4b89fc866196c789a76c`
-- #654 head `f73b8bcef4d5fc3176979eda8edb0ea166dfc6b0`; base `f1459b9edf445653c171630da72f8b68d1bebc`
+- #654 head `f73b8bcef4d5fc3176979eda8edb0ea166dfc6b0`; base `f1459b9edf445653c171630e7da72f8b68d1bebc`
 - #655 head `4ea6715bf8286ee9a63c7ecfb5787288c2998137`; base `f73b8bcef4d5fc3176979eda8edb0ea166dfc6b0`
 
 GitHub Actions exact-head results (attempt / conclusion):
