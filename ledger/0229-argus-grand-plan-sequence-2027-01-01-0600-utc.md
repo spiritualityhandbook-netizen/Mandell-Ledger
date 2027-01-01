@@ -37,7 +37,7 @@ No sequence-order defect was established. No authority breach, data loss, or sec
 - [Blueprint sequence and completion conditions, lines 98–105](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/ab116bdd28801f7feac692756b60124748dd7cd3/director-reports/GRAND_PLAN_DIRECTOR_EDITION1_2026-11-18/00_DIRECTOR_MASTER_BLUEPRINT.md#L98-L105)
 - [Execution-circuit status qualification, line 4](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/ab116bdd28801f7feac692756b60124748dd7cd3/director-reports/GRAND_PLAN_DIRECTOR_EDITION1_2026-11-18/02_EXECUTION_CIRCUITS.md#L4)
 - [DAG schema and separate gate classes](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/ab116bdd28801f7feac692756b60124748dd7cd3/director-reports/GRAND_PLAN_DIRECTOR_EDITION1_2026-11-18/08_DEPENDENCY_DAG.json#L1-L8)
-- [GP-E07 node and authority fields](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/ab116bdd28801f7feac692756b60124748dd7cd3/director-reports/GRAND_PLAN_DIRECTOR_EDITION1_2026-11-18/08_DEPENDENCY_DAG.json#L95-L108)
+- [GP-E07 node and authority fields](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/ab116bdd28801f7feac692756b60124748dd7cd3/director-reports/GRAND_PLAN_DIRECTOR_EDITION1_2026-11-18/08_DEPENDENCY_DAG.json#L128-L143)
 - [Grand Plan frozen-item status](https://github.com/spiritualityhandbook-netizen/DellMatrix/blob/ab116bdd28801f7feac692756b60124748dd7cd3/director-reports/GRAND_PLAN_FROZEN_ITEMS_2026-12-22.md)
 
 ### Compact baseline
