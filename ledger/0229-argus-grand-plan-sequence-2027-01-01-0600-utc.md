@@ -62,7 +62,7 @@ No sequence-order defect was established. No authority breach, data loss, or sec
 
 ### Paired :30 Delta receipt
 
-Automation run `4d11e44a-a868-8331-a0d7-a11e8be1e66f`, scheduled 2027-01-01 05:30 UTC, observed 05:28:11 UTC. Material delta: PR #651 merged; main advanced from `fcb6a277e9c947e88fd7a84726602c1f82c8f6d9` to `ab116bdd28801f7feac692756b60124748dd7cd3`. PR #652 subsequently advanced from `d82f6fc2230e172b334f4b89fc866196c789a76c` to `9fbadab9d1422c874a301bbb02b70333736a6b20` by merging current main into its branch. The first exact-head gate attempt on the new #652 head failed (run `53094724853/1`; log job `164415227918`: `HEAD_MISMATCH` and `OTHER_AI_NOT_A_SEAT:Groq`); later exact-head gate run `53095041777/1` succeeded. No no-material-delta note applies.
+Automation run `4d11e44a-a868-8331-a0d7-a11e8be1e66f`, scheduled 2027-01-01 05:30 UTC, observed 05:28:11 UTC. Material delta: PR #651 merged; main advanced from `fcb6a277e9c947e88fd7a84726602c1f82c8f6d9` to `ab116bdd28801f7feac692756b60124748dd7cd3`. PR #652 subsequently advanced from `d82f6fc2230e172b334f4b89fc866196c789a76c` to `9fbadab9d1422c874a301bbb02b70333736a6b20` by merging current main into its branch. The first exact-head gate attempt on the new #652 head failed (run `53094724853/3`; log job `164415227918`: `HEAD_MISMATCH` and `OTHER_AI_NOT_A_SEAT:Groq`); later exact-head gate run `53095041777/1` succeeded. No no-material-delta note applies.
 
 ## What I am asking for
 
