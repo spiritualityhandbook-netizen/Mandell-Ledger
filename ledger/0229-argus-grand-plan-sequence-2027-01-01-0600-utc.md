@@ -54,7 +54,7 @@ No sequence-order defect was established. No authority breach, data loss, or sec
 - **GitHub Actions runs / attempt / conclusion:**
   - Main: `53094379871/1` Python package SUCCESS; `53094379903/1` Form smoke IN_PROGRESS.
   - #645: `51372855228/1` Form smoke SUCCESS; `51372855218/1` Merge gate FAILURE; `51372855221/1` Python package SUCCESS.
-  - #652: `53095041777/1` Merge gate SUCCESS; `53094724853/1` Merge gate FAILURE; `53094724948/1` Python package SUCCESS; `53094724951/1` Studio Browser Acceptance SUCCESS; `53094724846/1` Form smoke SUCCESS.
+  - #652: `53095041777/1` Merge gate SUCCESS; `53094724853/3` Merge gate FAILURE; `53094724948/1` Python package SUCCESS; `53094724951/1` Studio Browser Acceptance SUCCESS; `53094724846/1` Form smoke SUCCESS.
   - #653: `52521420009/1` Studio Browser Acceptance FAILURE.
   - #654: `52526566972/1` Studio Browser Acceptance FAILURE.
   - #655: `52578156111/1` Studio Browser Acceptance FAILURE.
