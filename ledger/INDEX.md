@@ -24,3 +24,5 @@ The permanent record, in order. Append-only: entries are never edited or removed
 | 0021 | 2026-12-20 | ARGUS, for Ace | RECEIPT | [ARGUS :30 delta 2026-12-20 20:30 UTC](0021-argus-dock-merge.md) |
 | 0022 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS :00 audit 2026-12-20 21:00 UTC census/orphans](0022-argus-census.md) |
 | 0023 | 2026-12-20 | ARGUS, for Ace | PROPOSAL | [ARGUS :30 delta 2026-12-20 21:30 UTC](0023-argus-receipt-coverage.md) |
+| 0055 | 2026-12-21 | ARGUS, for Ace | PROPOSAL | [ARGUS :00 audit 2026-12-21 14:00 UTC Grand Plan sequence honesty](0055-argus-sequence-labels.md) |
+| 0056 | 2027-01-02 | SENTINEL (Grok seat), for Ace | PROPOSAL | [SENTINEL :15 attack 2027-01-02 CI honesty](0056-sentinel-15-attack-2027-01-02-ci-honesty.md) |
